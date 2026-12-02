@@ -1,10 +1,225 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Iraq Power | Energy Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #172337;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .container {
+            padding: 35px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .card h3 {
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .card h1 {
+            color: #38bdf8;
+            font-size: 27px;
+        }
+
+        .section {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        select, button {
+            padding: 12px;
+            border-radius: 7px;
+            border: none;
+            margin-top: 15px;
+        }
+
+        select {
+            background: #334155;
+            color: white;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+
+        @media(max-width: 800px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    
-</bar>
+
+<header>
+    <h2>IRAQ POWER</h2>
+
+    <nav>
+        <a href="#">Dashboard</a>
+        <a href="#">Forecast</a>
+        <a href="#">Analysis</a>
+        <a href="#">About</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Electricity Dashboard</h1>
+        <p>Monitor and forecast electricity consumption in Iraq.</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <h3>Total Consumption</h3>
+            <h1>15,250 MW</h1>
+        </div>
+
+        <div class="card">
+            <h3>Peak Demand</h3>
+            <h1>18,500 MW</h1>
+        </div>
+
+        <div class="card">
+            <h3>Average Consumption</h3>
+            <h1>12,800 MW</h1>
+        </div>
+
+        <div class="card">
+            <h3>Forecast Accuracy</h3>
+            <h1>94.5%</h1>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>Electricity Consumption Forecast</h2>
+
+        <p>Select a province to predict electricity consumption.</p>
+
+        <select id="province">
+            <option value="">Select Province</option>
+            <option>Baghdad</option>
+            <option>Nineveh</option>
+            <option>Basra</option>
+            <option>Erbil</option>
+            <option>Kirkuk</option>
+            <option>Duhok</option>
+        </select>
+
+        <br>
+
+        <button onclick="forecast()">Generate Forecast</button>
+
+        <h3 id="result" style="margin-top:20px;"></h3>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Iraq Power | Electricity Consumption Forecasting System</p>
+</footer>
+
+<script>
+    function forecast() {
+        let province = document.getElementById("province").value;
+
+        if (province === "") {
+            alert("Please select a province!");
+            return;
+        }
+
+        document.getElementById("result").innerHTML =
+            "Forecast generated for " + province;
+    }
+</script>
+
+</body>
+</html>
